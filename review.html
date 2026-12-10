@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Compara tu trabajo con los requisitos del profesor y encuentra el siguiente paso."><title>Revisión con IA · PasaPrueba</title>
 <style>
 :root{color-scheme:dark;--bg:#101617;--card:#182122;--ink:#f1f7f3;--muted:#b8c5c0;--mint:#b9ff7b;--edge:#425452;--warn:#ffd994;--danger:#ffb2a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 10%,#243a2d,transparent 50%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 18px 50px}header{display:flex;gap:18px;justify-content:space-between;align-items:center;margin-bottom:29px}a{color:var(--mint)}h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.05;letter-spacing:-.05em}h2{font-size:1.25rem}h3{font-size:1rem}.intro,.hint{color:var(--muted)}.hint{font-size:.875rem}.panel,.item{padding:18px;border:1px solid var(--edge);border-radius:14px;background:var(--card);margin:15px 0}.item{margin:10px 0}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 12px}button,textarea,input{font:inherit}button{background:#253335;color:var(--ink);border:1px solid #617572;border-radius:9px;cursor:pointer;padding:8px 14px;min-height:42px}button[aria-selected=true],button.primary{background:var(--mint);color:#17251b;font-weight:800;border-color:transparent}button:disabled{cursor:wait;opacity:.65}button:hover:not(:disabled){filter:brightness(1.13)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:3px}label{display:block;font-weight:700;margin:8px 0 4px}textarea,input[type=url],input[type=text]{width:100%;padding:9px;border:1px solid var(--edge);border-radius:8px;background:#121a1b;color:var(--ink)}textarea{min-height:105px;resize:vertical}input[type=file]{display:block;max-width:100%;margin:7px 0 3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.notice{min-height:1.4em;margin:.55rem 0;color:var(--warn)}.checks{padding-left:1.1rem;margin-top:.45rem}.status{display:inline-block;border:1px solid #596a67;border-radius:20px;padding:2px 8px;margin:0 0 7px;color:var(--warn);font-size:.86rem}.item p{overflow-wrap:anywhere;white-space:pre-wrap}.footer{margin-top:19px}.consent{display:flex;align-items:flex-start;gap:8px;font-weight:400;margin:14px 0}.consent input{margin-top:.4rem}.note{white-space:pre-wrap;overflow-wrap:anywhere}.skip{position:absolute;left:-10000px}.skip:focus{position:static}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}@media(max-width:675px){.grid{grid-template-columns:1fr}header{align-items:baseline}}
-</style>
+.pixel-guide[hidden]{display:none}.pixel-guide{display:flex;align-items:center;gap:15px;padding:12px 16px;margin:14px 0;border:1px solid #648672;border-radius:14px;background:linear-gradient(120deg,#233b33,#2e2844);color:#f1f7f3}.pixel-guide p{margin:0}.pixel-tag{display:block;color:#ddc8ff;letter-spacing:.1em;text-transform:uppercase;font-weight:750;font-size:.72rem;margin-bottom:3px}#pixel-title{display:block;font-size:1.08rem}#pixel-detail{color:#dae7dc;font-size:.9rem}.pixel-sprite{flex:0 0 auto;width:68px;height:68px;filter:drop-shadow(0 4px 0 #162620);animation:pixel-float 1.5s steps(3,end) 3}.pixel-eyes{transform-origin:center;animation:pixel-blink 2s steps(1,end) 2}.pixel-guide[data-state=busy]{border-color:#c8aaff}.pixel-guide[data-state=busy] .pixel-sprite{animation:pixel-float .65s steps(3,end) 7}.pixel-guide[data-state=done]{border-color:#b9ff7b}.pixel-guide[data-state=done] .pixel-sprite{animation:pixel-pop .4s steps(3,end) 1}.pixel-guide[data-state=error]{border-color:#ffd994}.pixel-guide[data-state=error] .pixel-sprite{animation:none}@keyframes pixel-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes pixel-blink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.25)}}@keyframes pixel-pop{50%{transform:translateY(-7px)}}@media(max-width:560px){.pixel-sprite{width:53px;height:53px}}@media(prefers-reduced-motion:reduce){.pixel-sprite,.pixel-eyes{animation:none!important}}</style>
 </head><body><main id="main">
 <a class="skip" href="#heading">Saltar a revisión</a>
 <header><a href="/">← Volver al semáforo</a><span class="hint">PasaPrueba · Revisión guiada</span></header>
@@ -36,6 +36,13 @@
 <div class="actions"><button class="primary" id="submit" type="submit">Analizar entrega</button><button id="example" type="button">Cargar ejemplo</button><button id="cancel" type="button" hidden>Cancelar</button></div>
 <p id="form-status" class="notice" role="status" aria-live="polite"></p>
 </form>
+<aside id="pixel" class="pixel-guide" hidden aria-label="Guía de revisión">
+<svg viewBox="0 0 32 32" shape-rendering="crispEdges" width="68" height="68" aria-hidden="true" class="pixel-sprite">
+<path fill="#111d22" d="M14 2h4v5h6v2h4v4h2v12h-4v3h-4v2H10v-2H6V25H2V13h2V9h4V7h6z"/>
+<path fill="#d8c1ff" d="M15 3h2v5h-2zM3 15h3v9H3zM26 15h3v9h-3zM10 25h4v2h-4zm8 0h4v2h-4z"/>
+<path fill="#b9ff7b" d="M8 9h16v3h2v11h-2v3H8v-3H6V12h2z"/><path fill="#72d867" d="M8 22h16v4H8z"/>
+<path fill="#183233" d="M8 13h16v8H8z"/><path fill="#e7ffc9" class="pixel-eyes" d="M11 15h2v3h-2zm8 0h2v3h-2zm-5 4h4v1h-4z"/><path fill="#edf49c" d="M15 1h2v2h-2z"/>
+</svg><div><span class="pixel-tag">Píxel · Guía de revisión</span><strong id="pixel-title"></strong><p id="pixel-detail"></p></div></aside>
 <section id="results" class="panel" hidden aria-labelledby="results-heading"><h2 id="results-heading" tabindex="-1">Resultado de la revisión</h2><div id="report"></div></section>
 <p class="hint footer">La revisión es orientativa. «No verificado» significa que no se encontró evidencia suficiente, no que el requisito falló.</p>
 </main>
@@ -46,11 +53,20 @@ const fields=['rubric','submission','repo','question','rubric-file','submission-
 let mode='file', active=null, extracts=0;
 const message=s=>{$('form-status').textContent=s};
 const tabIds=['archivo-tab','repo-tab'];
+function pixel(state,title,detail){
+ const p=$('pixel');p.hidden=false;p.dataset.state=state;$('pixel-title').textContent=title;$('pixel-detail').textContent=detail;
+}
+function readyPixel(){
+ const hasRubric=Boolean($('rubric').value.trim()),work=Boolean((mode==='repo'?$('repo').value:$('submission').value).trim());
+ if(!hasRubric&&!work){$('pixel').hidden=true;return;}
+ pixel('ready',hasRubric&&work?'Ya puedo revisar tu entrega':'Recibí tu material',!hasRubric?'Ahora sube la guía del profesor.':!work?(mode==='repo'?'Ahora añade el enlace de GitHub.':'Ahora añade tu borrador.'):'Revisa el texto y confirma el consentimiento antes de analizar.');
+}
+for(const field of ['rubric','submission','repo','question'])$(field).addEventListener('input',()=>{if(active)return;$('results').hidden=true;readyPixel();});
 function switchMode(next){
  mode=next;const repo=mode==='repo';
  for(const [i,id] of tabIds.entries()){$(id).setAttribute('aria-selected',String(i===Number(repo)));$(id).tabIndex=i===Number(repo)?0:-1;}
  $('archivo-panel').hidden=repo;$('repo-panel').hidden=!repo;
- $('submission').required=!repo;$('repo').required=repo;
+ $('submission').required=!repo;$('repo').required=repo;$('results').hidden=true;readyPixel();
 }
 for(const [i,id] of tabIds.entries()){
  $(id).onclick=()=>switchMode(i?'repo':'file');
@@ -80,9 +96,9 @@ function lock(){const busy=Boolean(active)||extracts>0;$('submit').disabled=busy
 for(const f of ['rubric','submission']){
  $(f+'-file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
-  const max=$(f).maxLength;extracts++;lock();message('Extrayendo texto del archivo…');
-  try{const value=await extract(file);if(!value)throw new Error('No encontré texto. Si es un escaneo, pega el texto manualmente.');$(f).value=value.slice(0,max);message(value.length>max?'Se cargó un extracto. Revisa lo que falta o pega solo las secciones clave.':'Texto extraído. Revísalo antes de enviarlo.');}
-  catch(err){message(err?.message?.startsWith('No ')||err?.message?.includes('5 MB')?err.message:'No pude leer ese archivo. Pega el texto manualmente.');}
+  const max=$(f).maxLength;extracts++;lock();$('results').hidden=true;pixel('busy','Leyendo tu archivo','Estoy extrayendo el texto en tu navegador.');message('Extrayendo texto del archivo…');
+  try{const value=await extract(file);if(!value)throw new Error('No encontré texto. Si es un escaneo, pega el texto manualmente.');$(f).value=value.slice(0,max);readyPixel();message(value.length>max?'Se cargó un extracto. Revisa lo que falta o pega solo las secciones clave.':'Texto extraído. Revísalo antes de enviarlo.');}
+  catch(err){pixel('error','No se pudo leer ese archivo','Puedes pegar el texto y conservar lo demás.');message(err?.message?.startsWith('No ')||err?.message?.includes('5 MB')?err.message:'No pude leer ese archivo. Pega el texto manualmente.');}
   finally{extracts--;lock();e.target.value='';}
  };
 }
@@ -94,7 +110,7 @@ $('example').onclick=()=>{
   $('rubric').value='1) Debe incluir un README que explique el objetivo. 2) Debe incluir el archivo de migración de Supabase. 3) Debe haber pruebas ejecutadas y aprobadas en la revisión consultada.';
   $('repo').value='https://github.com/LagoMatthew/Pasaprueba';
  }
- $('question').value='¿Qué debería corregir primero?';message('Ejemplo listo. Revisa el texto y autoriza el análisis.');
+ $('question').value='¿Qué debería corregir primero?';$('results').hidden=true;readyPixel();message('Ejemplo listo. Revisa el texto y autoriza el análisis.');
 };
 $('cancel').onclick=()=>active?.abort();
 function add(parent,tag,value,className){const e=document.createElement(tag);e.textContent=String(value??'');if(className)e.className=className;parent.append(e);return e;}
@@ -113,14 +129,15 @@ $('form').onsubmit=async e=>{
  const body={mode,consent:$('consent').checked,rubric:$('rubric').value.trim(),submission:mode==='file'?$('submission').value.trim():undefined,repo:mode==='repo'?$('repo').value.trim():undefined,question:$('question').value.trim()};
  if(!body.rubric||!(body.submission||body.repo)){message('Completa los requisitos y el trabajo que quieres revisar.');return;}
  if(mode==='repo'){try{const u=new URL(body.repo);if(u.protocol!=='https:'||u.hostname!=='github.com'||u.username||u.password||u.port||u.pathname.split('/').filter(Boolean).length!==2)throw Error();}catch{message('Usa un enlace público con este formato: https://github.com/usuario/repositorio');$('repo').focus();return;}}
- const controller=new AbortController();active=controller;const timeout=setTimeout(()=>controller.abort('timeout'),30000);lock();message('Analizando. Esto puede tardar unos segundos…');$('results').hidden=true;
+ const controller=new AbortController();active=controller;const timeout=setTimeout(()=>controller.abort('timeout'),30000);lock();pixel('busy','Buscando evidencias',mode==='repo'?'Estoy consultando los archivos y las pruebas registradas.':'Estoy comparando el texto con la rúbrica.');message('Analizando. Esto puede tardar unos segundos…');$('results').hidden=true;
  try{const headers={'Content-Type':'application/json'};const token=window.pasaAuth?.token?.();if(token)headers.Authorization='Bearer '+token;
  const r=await fetch('/api/review',{method:'POST',headers,body:JSON.stringify(body),signal:controller.signal});
  let result={};try{result=await r.json();}catch{}
  if(!r.ok){const fallback=r.status===429?'Se alcanzó el límite temporal de revisión. Inténtalo más tarde.':'No se pudo analizar esta entrega. Inténtalo de nuevo.';throw new Error(typeof result.error==='string'?result.error:fallback);}
  if(!result.summary&&!Array.isArray(result.criteria))throw new Error('No se recibió un informe válido. Inténtalo de nuevo.');
- paint(result);message('Revisión completada.');
- }catch(err){message(controller.signal.aborted?(controller.signal.reason==='timeout'?'El análisis tardó demasiado. Prueba con un extracto menor.':'Análisis cancelado.'):(err?.name==='TypeError'?'No se pudo conectar. Comprueba tu conexión.':err.message));}
+ pixel('done','Revisión lista','Mira los criterios y empieza por el siguiente paso indicado.');paint(result);message('Revisión completada.');
+ }catch(err){pixel('error',controller.signal.aborted?'Se detuvo la revisión':'No se completó la revisión','Tus datos siguen en el formulario. Puedes volver a intentar.');message(controller.signal.aborted?(controller.signal.reason==='timeout'?'El análisis tardó demasiado. Prueba con un extracto menor.':'Análisis cancelado.'):(err?.name==='TypeError'?'No se pudo conectar. Comprueba tu conexión.':err.message));}
  finally{clearTimeout(timeout);active=null;lock();if($('results').hidden)$('submit').focus();}
 };
+if(new URLSearchParams(location.search).get('modo')==='github')switchMode('repo');
 </script></body></html>
