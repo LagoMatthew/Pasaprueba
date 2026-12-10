@@ -6,17 +6,34 @@ const OK=['Cumple','Cumple parcialmente','Falta','No verificable'];
 const str=(x,n=900)=>typeof x==='string'?x.trim().slice(0,n):'';
 const words=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)??[];
 function quick(rubric,artifact,mode,question){
- const lines=rubric.split(/\n+|(?<=\.)\s+(?=\d+[.)]\s)/u).map(x=>x.replace(/^\s*(?:[-*•]|\d+[.)])\s*/,'').trim()).filter(Boolean).slice(0,12);
- const source=mode==='file'?artifact:JSON.stringify({paths:artifact.paths,files:artifact.files});
- const hay=new Set(words(source));
- const stop=new Set(['de','del','para','incluye','debe','contener','cada','entre','sobre','proyecto','archivo','documento','entrega','informe','presenta','tener','con','que','los','las','una','por','sus','del','como']);
+ const raw=rubric.trim();
+ const list=raw.split(/\n+|;\s*|\s+(?=\d+[.)]\s)/u).map(x=>x.replace(/^\s*(?:[-*•]|\d+[.)])\s*/,'').trim()).filter(Boolean);
+ const lines=(list.length>1?list.filter(x=>!/:$/.test(x)):list).slice(0,12);
+ const linesFrom=(text,path)=>String(text).split(/\r?\n/).flatMap((line,i)=>{
+  const value=line.trim();return value?[{label:path?path+':'+(i+1):'Línea '+(i+1),value:value.slice(0,280)}]:[];
+ });
+ const sources=mode==='file'?linesFrom(artifact,''):[...artifact.paths.map(p=>({label:'Ruta',value:p})),...artifact.files.flatMap(f=>linesFrom(f.text,f.path))];
+ const stop=new Set(['de','del','para','incluye','incluir','debe','contener','cada','entre','sobre','proyecto','archivo','documento','entrega','informe','presenta','tener','con','que','los','las','una','por','sus','como']);
+ const helpful=[
+   [/conclu/i,'Añade una sección «Conclusión» que responda al objetivo con un resultado concreto.'],
+   [/tabla|gr.fic/i,'Incluye el resultado en una tabla o figura numerada; revisa título, unidades y referencia en el texto.'],
+   [/metodolog|muestreo/i,'Indica lugar, número de muestras, frecuencia y cómo se tomaron los datos.'],
+   [/prueba|tests|testing|pipeline/i,'Abre GitHub Actions y comprueba el resultado del mismo commit. Si no hay ejecución, añade evidencia reproducible.'],
+   [/readme|instal|configur/i,'Incluye cómo instalar, qué variables necesita y cómo ejecutar la entrega.'],
+   [/cita|bibliograf|referencia/i,'Comprueba que las citas tengan una referencia correspondiente y que no falte el formato solicitado.']
+ ];
  const criteria=lines.map(requirement=>{
   const keys=[...new Set(words(requirement).filter(w=>w.length>3&&!stop.has(w)))];
-  const hits=keys.filter(w=>hay.has(w));
-  return {requirement,status:'No verificable',evidence:hits.length?'Coincidencias de texto: '+hits.join(', ')+'. No prueban por sí solas que se cumpla.':'No se encontraron coincidencias claras en el texto revisado.',nextStep:hits.length?'Ubica la sección o el archivo que demuestra el requisito y verifica que se pueda reproducir.':'Agrega el contenido solicitado o presenta una evidencia verificable.'};
+  const candidates=sources.map(row=>{const seen=new Set(words(row.value));return {...row,score:keys.filter(w=>seen.has(w)).length};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  const best=candidates[0],needed=helpful.find(([re])=>re.test(requirement));
+  const readme=mode==='repo'&&/\breadme\b/i.test(requirement)&&artifact.paths.find(p=>/^readme(?:\.|$)/i.test(p));
+  const justPresence=readme&&/^(?:inclu(?:ir|ye)|agreg(?:ar|a)|archivo|tener|README)\b/i.test(requirement)&&keys.length<=1;
+  return {requirement,status:justPresence?'Cumple':'No verificable',evidence:justPresence?'Ruta confirmada en el commit: '+readme:best?best.label+' · «'+best.value+'». Coincidencia, no veredicto.':'No se encontró evidencia directa en el extracto revisado.',nextStep:justPresence?'Si la rúbrica exige contenido concreto, abre el README y compruébalo.':needed?.[1]??(best?'Abre la evidencia y contrástala con el criterio completo.':'Agrega una sección o archivo que demuestre este requisito.')};
  });
- const seen=criteria.filter(x=>x.evidence.startsWith('Coincidencias')).length;
- return {engine:'rules',summary:'Revisión por coincidencias de texto. La IA no estuvo disponible para esta solicitud; verifica los resultados antes de entregar.',strengths:seen?[seen+' criterios con indicios de evidencia en la muestra.']:[],criteria,assistant:question?'Busca evidencia para el punto que preguntas y verifica que coincida con el instructivo. Si falta, añade la sección o archivo y vuelve a revisar.':'Empieza por los criterios sin evidencia. Adjunta o incorpora el resultado y luego vuelve a revisar.'};
+ const strengths=criteria.filter(x=>x.status==='Cumple'||!x.evidence.startsWith('No se encontró')).slice(0,4).map(x=>x.requirement+' · '+x.evidence);
+ const priority=criteria.find(x=>x.evidence.startsWith('No se encontró'))??criteria.find(x=>x.status!=='Cumple');
+ const ask=question?('Sobre tu pregunta: esta revisión básica no interpreta preguntas libres. '):'';
+ return {engine:'rules',summary:'Revisión básica con evidencia textual. Los puntos no verificables requieren revisión manual.',strengths,criteria,assistant:ask+(priority?'Empieza por «'+priority.requirement+'». '+priority.nextStep:'Comprueba los criterios contra el instructivo antes de entregar.')};
 }
 async function quota(req){
  const secret=process.env.PASAPRUEBA_QUOTA_SECRET;
