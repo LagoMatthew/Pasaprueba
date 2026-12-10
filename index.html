@@ -8,20 +8,25 @@
 <title>PasaPrueba · ¿Está listo para entregar?</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b9ff7b'/%3E%3Cpath d='m17 33 10 10 20-22' stroke='%23101617' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--bg:#101617;--card:#182122;--edge:#344344;--ink:#f1f7f3;--muted:#aebdba;--mint:#b9ff7b;--red:#ffb2a5;--warn:#ffda91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 12%,#21392d,transparent 50%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{width:min(900px,calc(100% - 36px));margin:auto;padding:32px 0 44px}header,.row,.section-title,.dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}header{padding-bottom:36px}.brand{font-weight:800;letter-spacing:-.035em;font-size:21px}.logo{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;background:var(--mint);color:#102014;border-radius:8px}.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--muted)}h1{font-size:clamp(2.15rem,6vw,4.2rem);line-height:1;letter-spacing:-.065em;margin:10px 0 14px}h2{font-size:1.2rem;margin:0}p{margin:0}.lede{color:var(--muted);max-width:52ch}.panel{margin:26px 0 24px;padding:20px;border:1px solid var(--edge);border-radius:15px;background:var(--card)}.panel[data-state=pass]{border-color:#74ab52}.panel[data-state=fail]{border-color:#a86459}.state{font-size:1.65rem;font-weight:800;letter-spacing:-.035em}.state[data-tone=pass]{color:var(--mint)}.state[data-tone=fail]{color:var(--red)}.state[data-tone=pending]{color:var(--warn)}meter{width:100%;height:13px;margin-top:14px;accent-color:var(--mint)}meter::-webkit-meter-optimum-value{background:var(--mint)}.muted,.note,footer{color:var(--muted);font-size:.9rem}.note{overflow-wrap:anywhere}.section-title{margin-bottom:9px}.items{display:grid;gap:8px}.item{padding:12px 14px;background:#172021;border:1px solid var(--edge);border-radius:12px}.item-title{font-weight:760}.details{display:flex;gap:8px;align-items:center}.tag{font-size:.8rem;padding:3px 8px;border-radius:20px;background:#283333;white-space:nowrap}.tag.pass{color:var(--mint)}.tag.fail{color:var(--red)}.tag.pending{color:var(--warn)}button,input,select,textarea{font:inherit}button{color:var(--ink);background:#233132;border:1px solid #4d6260;border-radius:9px;padding:7px 12px;cursor:pointer}button:hover{background:#304344}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{opacity:.55;cursor:wait}button.primary{color:#172419;background:var(--mint);font-weight:800;border-color:transparent}.notice{margin:14px 0;color:var(--warn);min-height:1.5em}footer{margin-top:20px}dialog{border:1px solid var(--edge);border-radius:15px;background:var(--card);color:var(--ink);padding:20px;width:min(460px,calc(100% - 30px))}dialog::backdrop{background:#080d0dde}label{display:grid;gap:5px;margin:14px 0;font-weight:700}select,textarea{background:#111a1b;color:var(--ink);border:1px solid #4d6260;border-radius:8px;padding:8px;width:100%}textarea{resize:vertical}.dialog-actions{justify-content:flex-end}@media(max-width:520px){header{padding-bottom:25px}.details{align-items:flex-end;flex-direction:column}.section-title{align-items:start}.item-title{font-size:.95rem}}
+:root{color-scheme:dark;--bg:#101617;--card:#182122;--edge:#344344;--ink:#f1f7f3;--muted:#aebdba;--mint:#b9ff7b;--red:#ffb2a5;--warn:#ffda91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 12%,#21392d,transparent 50%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{width:min(900px,calc(100% - 36px));margin:auto;padding:32px 0 44px}header,.row,.section-title,.dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}header{padding-bottom:36px}.brand{font-weight:800;letter-spacing:-.035em;font-size:21px}.logo{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;background:var(--mint);color:#102014;border-radius:8px}.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--muted)}h1{font-size:clamp(2.15rem,6vw,4.2rem);line-height:1;letter-spacing:-.065em;margin:10px 0 14px}h2{font-size:1.2rem;margin:0}p{margin:0}.lede{color:var(--muted);max-width:52ch}.panel{margin:26px 0 24px;padding:20px;border:1px solid var(--edge);border-radius:15px;background:var(--card)}.panel[data-state=pass]{border-color:#74ab52}.panel[data-state=fail]{border-color:#a86459}.state{font-size:1.65rem;font-weight:800;letter-spacing:-.035em}.state[data-tone=pass]{color:var(--mint)}.state[data-tone=fail]{color:var(--red)}.state[data-tone=pending]{color:var(--warn)}meter{width:100%;height:13px;margin-top:14px;accent-color:var(--mint)}meter::-webkit-meter-optimum-value{background:var(--mint)}.muted,.note,footer{color:var(--muted);font-size:.9rem}.note{overflow-wrap:anywhere}.section-title{margin-bottom:9px}.items{display:grid;gap:8px}.item{padding:12px 14px;background:#172021;border:1px solid var(--edge);border-radius:12px}.item-title{font-weight:760}.details{display:flex;gap:8px;align-items:center}.tag{font-size:.8rem;padding:3px 8px;border-radius:20px;background:#283333;white-space:nowrap}.tag.pass{color:var(--mint)}.tag.fail{color:var(--red)}.tag.pending{color:var(--warn)}button,input,select,textarea{font:inherit}button{color:var(--ink);background:#233132;border:1px solid #4d6260;border-radius:9px;padding:7px 12px;cursor:pointer}button:hover{background:#304344}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{opacity:.55;cursor:wait}button.primary{color:#172419;background:var(--mint);font-weight:800;border-color:transparent}.notice{margin:14px 0;color:var(--warn);min-height:1.5em}footer{margin-top:20px}dialog{border:1px solid var(--edge);border-radius:15px;background:var(--card);color:var(--ink);padding:20px;width:min(460px,calc(100% - 30px))}dialog::backdrop{background:#080d0dde}label{display:grid;gap:5px;margin:14px 0;font-weight:700}select,textarea{background:#111a1b;color:var(--ink);border:1px solid #4d6260;border-radius:8px;padding:8px;width:100%}input,select,textarea{background:#111a1b;color:var(--ink);border:1px solid #4d6260;border-radius:8px;padding:8px;width:100%}input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}textarea{resize:vertical}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.toolbar label{display:flex;align-items:center;margin:0;gap:7px;font-size:.9rem}.toolbar select{width:auto}.toolbar .report{margin-left:auto}.empty{padding:12px;color:var(--muted)}.report-area{margin:14px 0}.dialog-actions{justify-content:flex-end}@media(max-width:520px){header{padding-bottom:25px}.details{align-items:flex-end;flex-direction:column}.section-title{align-items:start}.item-title{font-size:.95rem}}
 </style>
 </head>
 <body><main>
 <header><p class="brand"><span class="logo" aria-hidden="true">✓</span>PasaPrueba</p><p class="eyebrow">Builder Day Manta</p></header>
-<p class="eyebrow">CONTROL DE ENTREGA · PROYECTO DE EJEMPLO</p>
+<p class="eyebrow">CONTROL DE ENTREGA · PRUEBAS DE ACEPTACIÓN</p>
 <h1>¿Está listo para entregar?</h1>
-<p class="lede">Marca lo que comprobaste y deja claro qué falta corregir antes de compartir tu software.</p>
+<p class="lede">Convierte los requisitos de tu proyecto en pruebas. Detecta qué bloquea la entrega y comparte el resultado.</p>
 <section id="panel" class="panel" aria-label="Estado de entrega">
 <div class="row"><strong id="status" class="state">Cargando…</strong><span id="count" class="muted"></span></div>
 <p id="blocker" class="muted" aria-live="polite">Buscando tu checklist.</p>
 <meter id="progress" min="0" max="4" value="0" aria-label="Requisitos aprobados"></meter>
 </section>
 <div class="section-title"><h2>Pruebas de aceptación</h2><span id="sync" class="muted">Supabase Database</span></div>
+<div class="toolbar" id="tools" hidden style="display:none">
+<button type="button" class="primary" id="add">+ Agregar requisito</button>
+<label>Ver <select id="filter"><option value="all">Todos</option><option value="fail">Solo fallas</option><option value="pending">Pendientes</option><option value="pass">Aprobados</option></select></label>
+<button type="button" id="report" class="report">Copiar resumen</button>
+</div>
 <div id="items" class="items"></div>
 <p id="notice" class="notice" role="status"></p>
 <button type="button" id="retry" hidden>Reintentar conexión</button>
@@ -29,6 +34,10 @@
 </main>
 <dialog id="dialog"><form id="form">
 <h2 id="edit-title"></h2>
+<div id="new-fields" hidden>
+<label>Nombre del requisito<input id="new-title" maxlength="90" placeholder="Ej.: Descargar el informe"></label>
+<label>¿Qué debería pasar?<input id="new-goal" maxlength="140" placeholder="Ej.: Se descarga un PDF legible."></label>
+</div>
 <label>Resultado<select id="result"><option value="pending">Pendiente</option><option value="pass">Pasa</option><option value="fail">Falla</option></select></label>
 <label>¿Qué observaste?<textarea id="evidence" rows="3" maxlength="240" placeholder="Ej.: El avatar se pierde al recargar."></textarea></label>
 <p class="notice" id="save-message" role="status"></p>
@@ -47,6 +56,15 @@ const seed = [
 const labels={pass:'Pasa',fail:'Falla',pending:'Pendiente'};
 const $=id=>document.getElementById(id);
 let id, tests=[], editIndex=0, saving=false;
+const maxItems=20;
+$('filter').onchange=render;
+$('add').onclick=()=>openEdit(null);
+$('report').onclick=async ()=>{
+ const count=tests.filter(x=>x.state==='pass').length;
+ const lines=['PasaPrueba · Resumen de entrega', $('status').textContent+' ('+count+'/'+tests.length+' aprobadas)', ...tests.map(x=>'['+labels[x.state]+'] '+x.title+(x.note?' — '+x.note:''))];
+ try{await navigator.clipboard.writeText(lines.join('\n'));$('notice').textContent='Resumen copiado. Ya puedes pegarlo donde quieras.';}
+ catch{$('notice').textContent='No se pudo usar el portapapeles. Prueba desde el enlace público en tu navegador.';}
+};
 function sessionId(){
  const name='pasaprueba-demo-v1';
  const previous=localStorage.getItem(name);
@@ -69,21 +87,27 @@ function render(){
  $('status').textContent={pass:'Listo para entregar',fail:'No listo',pending:'Falta comprobar'}[tone];
  $('status').dataset.tone=tone;$('panel').dataset.state=tone;
  $('count').textContent=passed+' de '+tests.length+' aprobadas';
- $('progress').value=passed;
+ $('progress').max=tests.length;$('progress').value=passed;$('tools').style.display='flex';$('tools').hidden=false;$('add').disabled=tests.length>=maxItems;$('add').title=tests.length>=maxItems?'Límite de 20 requisitos':'';
  $('blocker').textContent=failed.length?'Bloquea: '+failed[0].title+(failed[0].note?' · '+failed[0].note:'')+(failed.length>1?' (y '+(failed.length-1)+' más)':''):pending.length?'Pendiente: '+pending[0].title:'Todas las pruebas del checklist están aprobadas.';
  const list=$('items');list.replaceChildren();
+ const filter=$('filter').value;
  tests.forEach((x,i)=>{
+  if(filter!=='all'&&x.state!==filter)return;
   const row=document.createElement('article');row.className='item row';
   const summary=document.createElement('div');const title=document.createElement('div');title.className='item-title';title.textContent=x.title;
   const note=document.createElement('p');note.className='note';note.textContent=x.note||x.goal;summary.append(title,note);
   const details=document.createElement('div');details.className='details';
   const tag=document.createElement('span');tag.className='tag '+x.state;tag.textContent=labels[x.state];
-  const btn=document.createElement('button');btn.type='button';btn.textContent='Registrar';btn.setAttribute('aria-label','Registrar: '+x.title);
+  const btn=document.createElement('button');btn.type='button';btn.dataset.index=i;btn.textContent='Registrar';btn.setAttribute('aria-label','Registrar: '+x.title);
   btn.addEventListener('click',()=>openEdit(i));details.append(tag,btn);row.append(summary,details);list.append(row);
  });
+ if(!list.childElementCount){const empty=document.createElement('p');empty.className='empty';empty.textContent='No hay requisitos con ese resultado.';list.append(empty);}
 }
 function openEdit(i){
- editIndex=i;const x=tests[i];$('edit-title').textContent=x.title;
+ if(i===null&&tests.length>=maxItems)return;
+ editIndex=i;const adding=i===null,x=adding?{state:'pending',note:''}:tests[i];
+ $('edit-title').textContent=adding?'Nuevo requisito':x.title;
+ $('new-fields').hidden=!adding;$('new-title').value='';$('new-goal').value='';$('new-title').required=adding;
  $('result').value=x.state;$('evidence').value=x.note;$('save-message').textContent='';
  $('dialog').showModal();
 }
@@ -91,15 +115,18 @@ $('close').onclick=()=>{if(!saving)$('dialog').close();};
 $('dialog').addEventListener('cancel',e=>{if(saving)e.preventDefault();});
 $('form').addEventListener('submit',async e=>{
  e.preventDefault();if(saving)return;
- const state=$('result').value,note=$('evidence').value.trim();
+ const state=$('result').value,note=$('evidence').value.trim(),adding=editIndex===null;
+ const title=$('new-title').value.trim(),goal=$('new-goal').value.trim();
+ if(adding&&(!title||tests.length>=maxItems)){$('save-message').textContent='Escribe un nombre válido. El máximo es 20 requisitos.';return;}
  if(state==='fail'&&!note){$('save-message').textContent='Anota qué falló para que se pueda corregir.';$('evidence').focus();return;}
  saving=true;$('save').disabled=$('close').disabled=true;$('save-message').textContent='Guardando…';
  try {
-  const next=tests.map((x,i)=>i===editIndex?{...x,state,note}:x);
+  const next=adding?[...tests,{title,goal,state,note}]:tests.map((x,i)=>i===editIndex?{...x,state,note}:x);
   const rows=await request('PATCH',{items:next});
   if(!rows[0])throw new Error('Missing result');
-  tests=rows[0].items;render();$('dialog').close();$('notice').textContent='Resultado guardado.';
-  const edited=$('items').querySelectorAll('button')[editIndex];if(edited)edited.focus();
+  tests=rows[0].items;if(adding)$('filter').value='all';render();$('dialog').close();$('notice').textContent=adding?'Requisito agregado.':'Resultado guardado.';
+  const edited=$('items').querySelector('[data-index="'+(adding?tests.length-1:editIndex)+'"]');
+  (edited||$('filter')).focus();
  }catch{$('save-message').textContent='No se guardó. Revisa la conexión y vuelve a intentarlo.';}
  finally{saving=false;$('save').disabled=$('close').disabled=false;}
 });
