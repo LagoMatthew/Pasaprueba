@@ -23,6 +23,12 @@ function quick(rubric,artifact,mode,question){
    [/cita|bibliograf|referencia/i,'Comprueba que las citas tengan una referencia correspondiente y que no falte el formato solicitado.']
  ];
  const criteria=lines.map(requirement=>{
+  if(mode==='repo'&&/(\bpruebas?\b|\btests?\b|github actions|\bci\b)/i.test(requirement)){
+   const checks=artifact.checks.filter(c=>/(test|prueba|validaci[oó]n|chec[kq]|suite|^ci$)/i.test(c.name));
+   if(!checks.length)return {requirement,status:'No verificable',evidence:'No se encontraron controles de pruebas identificables para este commit.',nextStep:'Revisa las ejecuciones de GitHub Actions del mismo commit o aporta la salida de las pruebas requeridas.'};
+   const yes=checks.filter(c=>c.conclusion==='success').length,failed=checks.filter(c=>c.conclusion==='failure').length;
+   return {requirement,status:yes||failed?'Cumple parcialmente':'No verificable',evidence:checks.map(c=>c.name+': '+(c.conclusion==='success'?'aprobada':c.conclusion==='failure'?'fallida':'sin resultado definitivo')).join(' · ')+'. No demuestra cobertura total de la rúbrica.',nextStep:failed?'Abre el control fallido, corrige el escenario y verifica el nuevo commit.':'Confirma que los controles cubren los casos de prueba específicos que pide la guía.'};
+  }
   const keys=[...new Set(words(requirement).filter(w=>w.length>3&&!stop.has(w)))];
   const candidates=sources.map(row=>{const seen=new Set(words(row.value));return {...row,score:keys.filter(w=>seen.has(w)).length};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
   const best=candidates[0],needed=helpful.find(([re])=>re.test(requirement));
