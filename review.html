@@ -43,7 +43,7 @@
 <path fill="#b9ff7b" d="M8 9h16v3h2v11h-2v3H8v-3H6V12h2z"/><path fill="#72d867" d="M8 22h16v4H8z"/>
 <path fill="#183233" d="M8 13h16v8H8z"/><path fill="#e7ffc9" class="pixel-eyes" d="M11 15h2v3h-2zm8 0h2v3h-2zm-5 4h4v1h-4z"/><path fill="#edf49c" d="M15 1h2v2h-2z"/>
 </svg><div><span class="pixel-tag">Píxel · Guía de revisión</span><strong id="pixel-title"></strong><p id="pixel-detail"></p></div></aside>
-<section id="results" class="panel" hidden aria-labelledby="results-heading"><h2 id="results-heading" tabindex="-1">Resultado de la revisión</h2><div id="report"></div></section>
+<section id="results" class="panel" hidden aria-labelledby="results-heading"><h2 id="results-heading" tabindex="-1">Resultado de la revisión</h2><div id="report"></div><div class="actions"><button id="save-report" type="button">Descargar resumen</button><button id="return-form" type="button">Volver a mi entrega</button></div></section>
 <p class="hint footer">La revisión es orientativa. «No verificado» significa que no se encontró evidencia suficiente, no que el requisito falló.</p>
 </main>
 <script defer src="/auth.js"></script>
@@ -115,7 +115,16 @@ $('example').onclick=()=>{
 $('cancel').onclick=()=>active?.abort();
 function add(parent,tag,value,className){const e=document.createElement(tag);e.textContent=String(value??'');if(className)e.className=className;parent.append(e);return e;}
 function readable(x){return x&&typeof x==='object'?Object.entries(x).filter(([,v])=>['string','number'].includes(typeof v)).map(([k,v])=>k+': '+v).join(' · '):String(x??'');}
+let latestReport=null;
+$('return-form').onclick=()=>$('rubric').focus();
+$('save-report').onclick=()=>{
+ if(!latestReport)return;
+ const out=latestReport;
+ const content=['PasaPrueba · Resultado de la revisión',out.engine==='ai'?'Análisis con IA':'Revisión básica sin IA',out.summary,out.source,'', 'Puntos fuertes',...(out.strengths??[]), '', 'Pruebas',...(out.checks??[]), '', 'Criterios y acciones',...(out.criteria??[]).flatMap(x=>['['+x.status+'] '+x.requirement,'Evidencia: '+x.evidence,'Siguiente paso: '+x.nextStep,'']),out.assistant??''].join('\n');
+ const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='PasaPrueba-resumen.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
 function paint(out){
+ latestReport=out;
  const report=$('report');report.replaceChildren();$('results').hidden=false;
  add(report,'p',out.engine==='ai'?'Análisis con IA':'Revisión básica: análisis automático sin IA','hint');
  if(out.summary)add(report,'p',out.summary,'note');if(out.source)add(report,'p',readable(out.source),'hint');
