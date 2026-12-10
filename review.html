@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Compara tu trabajo con los requisitos del profesor y encuentra el siguiente paso."><title>Revisión con IA · PasaPrueba</title>
+<style>
+:root{color-scheme:dark;--bg:#101617;--card:#182122;--ink:#f1f7f3;--muted:#b8c5c0;--mint:#b9ff7b;--edge:#425452;--warn:#ffd994;--danger:#ffb2a5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 10%,#243a2d,transparent 50%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 18px 50px}header{display:flex;gap:18px;justify-content:space-between;align-items:center;margin-bottom:29px}a{color:var(--mint)}h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.05;letter-spacing:-.05em}h2{font-size:1.25rem}h3{font-size:1rem}.intro,.hint{color:var(--muted)}.hint{font-size:.875rem}.panel,.item{padding:18px;border:1px solid var(--edge);border-radius:14px;background:var(--card);margin:15px 0}.item{margin:10px 0}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 12px}button,textarea,input{font:inherit}button{background:#253335;color:var(--ink);border:1px solid #617572;border-radius:9px;cursor:pointer;padding:8px 14px;min-height:42px}button[aria-selected=true],button.primary{background:var(--mint);color:#17251b;font-weight:800;border-color:transparent}button:disabled{cursor:wait;opacity:.65}button:hover:not(:disabled){filter:brightness(1.13)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:3px}label{display:block;font-weight:700;margin:8px 0 4px}textarea,input[type=url],input[type=text]{width:100%;padding:9px;border:1px solid var(--edge);border-radius:8px;background:#121a1b;color:var(--ink)}textarea{min-height:105px;resize:vertical}input[type=file]{display:block;max-width:100%;margin:7px 0 3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.notice{min-height:1.4em;margin:.55rem 0;color:var(--warn)}.checks{padding-left:1.1rem;margin-top:.45rem}.status{display:inline-block;border:1px solid #596a67;border-radius:20px;padding:2px 8px;margin:0 0 7px;color:var(--warn);font-size:.86rem}.item p{overflow-wrap:anywhere;white-space:pre-wrap}.footer{margin-top:19px}.consent{display:flex;align-items:flex-start;gap:8px;font-weight:400;margin:14px 0}.consent input{margin-top:.4rem}.note{white-space:pre-wrap;overflow-wrap:anywhere}.skip{position:absolute;left:-10000px}.skip:focus{position:static}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}@media(max-width:675px){.grid{grid-template-columns:1fr}header{align-items:baseline}}
+</style>
+</head><body><main id="main">
+<a class="skip" href="#heading">Saltar a revisión</a>
+<header><a href="/">← Volver al semáforo</a><span class="hint">PasaPrueba · Revisión guiada</span></header>
+<h1 id="heading">¿Qué te falta por entregar?</h1><p class="intro">Compara tu trabajo con la guía del profesor. Obtén evidencias, bloqueos y un paso concreto para corregirlos.</p>
+<div id="pasa-auth"></div>
+<div class="tabs" role="tablist" aria-label="Tipo de revisión">
+<button id="archivo-tab" type="button" role="tab" aria-controls="archivo-panel" aria-selected="true">Informe o tarea</button>
+<button id="repo-tab" type="button" role="tab" aria-controls="repo-panel" aria-selected="false" tabindex="-1">Repositorio GitHub</button>
+</div>
+<form id="form" class="panel">
+<div class="grid">
+<section aria-labelledby="rubric-title">
+<h2 id="rubric-title">1. Instructivo o rúbrica</h2>
+<label for="rubric">Requisitos del profesor</label><textarea id="rubric" maxlength="16000" placeholder="Pega los criterios de evaluación…" required></textarea>
+<label for="rubric-file">O sube la guía</label><input id="rubric-file" type="file" accept=".txt,.md,.pdf,.docx"><p class="hint">PDF con texto, DOCX, TXT o MD · hasta 5 MB.</p>
+</section>
+<section id="archivo-panel" role="tabpanel" aria-labelledby="archivo-tab">
+<h2>2. Tu borrador</h2>
+<label for="submission">Contenido de la entrega</label><textarea id="submission" maxlength="22000" placeholder="Pega el texto de tu informe…" required></textarea>
+<label for="submission-file">O sube el borrador</label><input id="submission-file" type="file" accept=".txt,.md,.pdf,.docx"><p class="hint">No subas cédulas, historias clínicas ni datos de otras personas.</p>
+</section>
+<section id="repo-panel" role="tabpanel" aria-labelledby="repo-tab" hidden>
+<h2>2. Tu repositorio</h2><label for="repo">URL pública de GitHub</label><input id="repo" type="url" maxlength="320" placeholder="https://github.com/usuario/proyecto">
+<p class="hint">Solo lectura. No pide contraseñas ni ejecuta código. La existencia de una prueba no demuestra que se haya ejecutado.</p>
+</section>
+</div>
+<label for="question">¿En qué quieres ayuda? <small>(opcional)</small></label><input type="text" id="question" maxlength="480" placeholder="Ej.: ¿qué debería corregir antes de entregar?">
+<label for="consent" class="consent"><input type="checkbox" required id="consent"><span>Autorizo enviar al proveedor de IA el texto de la revisión y, si elijo GitHub, extractos del repositorio público. Los archivos se convierten a texto en este navegador. No incluyo secretos ni información personal.</span></label>
+<div class="actions"><button class="primary" id="submit" type="submit">Analizar entrega</button><button id="example" type="button">Cargar ejemplo</button><button id="cancel" type="button" hidden>Cancelar</button></div>
+<p id="form-status" class="notice" role="status" aria-live="polite"></p>
+</form>
+<section id="results" class="panel" hidden aria-labelledby="results-heading"><h2 id="results-heading" tabindex="-1">Resultado de la revisión</h2><div id="report"></div></section>
+<p class="hint footer">La revisión es orientativa. «No verificado» significa que no se encontró evidencia suficiente, no que el requisito falló.</p>
+</main>
+<script defer src="/auth.js"></script>
+<script type="module">
+const $=id=>document.getElementById(id);
+const fields=['rubric','submission','repo','question','rubric-file','submission-file','consent'];
+let mode='file', active=null, extracts=0;
+const message=s=>{$('form-status').textContent=s};
+const tabIds=['archivo-tab','repo-tab'];
+function switchMode(next){
+ mode=next;const repo=mode==='repo';
+ for(const [i,id] of tabIds.entries()){$(id).setAttribute('aria-selected',String(i===Number(repo)));$(id).tabIndex=i===Number(repo)?0:-1;}
+ $('archivo-panel').hidden=repo;$('repo-panel').hidden=!repo;
+ $('submission').required=!repo;$('repo').required=repo;
+}
+for(const [i,id] of tabIds.entries()){
+ $(id).onclick=()=>switchMode(i?'repo':'file');
+ $(id).onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?1:1-i;switchMode(j?'repo':'file');$(tabIds[j]).focus();}};
+}
+const modules={};
+function loadClassic(url){
+ return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>{s.remove();reject(new Error('No se pudo cargar el lector de ese archivo. Pega el texto como alternativa.'));};document.head.append(s);});
+}
+async function extract(f){
+ const ext=f.name.split('.').pop().toLowerCase();
+ if(!['txt','md','pdf','docx'].includes(ext))throw new Error('Formato no admitido. Usa PDF, DOCX, TXT o MD.');
+ if(f.size>5*1024*1024)throw new Error('El archivo supera 5 MB. Pega las secciones relevantes.');
+ if(['txt','md'].includes(ext))return (await f.text()).trim();
+ if(ext==='docx'){
+  if(!window.mammoth){modules.docx ||= loadClassic('https://cdn.jsdelivr.net/npm/mammoth@1.9.1/mammoth.browser.min.js').catch(e=>{delete modules.docx;throw e});await modules.docx;}
+  const result=await window.mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return result.value.trim();
+ }
+ modules.pdf ||= import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').catch(e=>{delete modules.pdf;throw e});
+ const pdfjs=await modules.pdf;
+ pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+ const doc=await pdfjs.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
+ try{const pages=[];for(let i=1;i<=Math.min(doc.numPages,25);i++){const page=await doc.getPage(i);const content=await page.getTextContent();const text=content.items.map(x=>(x.str||'')+(x.hasEOL?'\n':' ')).join('').trim();if(text)pages.push('[Página '+i+']\n'+text);}
+ if(!pages.length)return '';if(doc.numPages>25)pages.push('[Solo se extrajeron las primeras 25 páginas.]');return pages.join('\n\n');}finally{await doc.destroy();}
+}
+function lock(){const busy=Boolean(active)||extracts>0;$('submit').disabled=busy;$('example').disabled=busy;$('cancel').hidden=!active;for(const field of fields)$(field).disabled=Boolean(active);for(const t of tabIds)$(t).disabled=Boolean(active);$('form').setAttribute('aria-busy',String(busy));}
+for(const f of ['rubric','submission']){
+ $(f+'-file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const max=$(f).maxLength;extracts++;lock();message('Extrayendo texto del archivo…');
+  try{const value=await extract(file);if(!value)throw new Error('No encontré texto. Si es un escaneo, pega el texto manualmente.');$(f).value=value.slice(0,max);message(value.length>max?'Se cargó un extracto. Revisa lo que falta o pega solo las secciones clave.':'Texto extraído. Revísalo antes de enviarlo.');}
+  catch(err){message(err?.message?.startsWith('No ')||err?.message?.includes('5 MB')?err.message:'No pude leer ese archivo. Pega el texto manualmente.');}
+  finally{extracts--;lock();e.target.value='';}
+ };
+}
+$('example').onclick=()=>{
+ if(mode==='file'){
+  $('rubric').value='El informe debe contener: 1) objetivo; 2) metodología con lugar y frecuencia de muestreo; 3) resultados con tabla y unidades; 4) conclusión que responda al objetivo.';
+  $('submission').value='Objetivo: comparar el peso promedio de dos muestreos de peces.\nMetodología: se pesaron 10 individuos en Manta, una vez por semana.\nResultados: Semana 1, 22 g; semana 2, 29 g. Hay un aumento de 7 g en el promedio.';
+ }else{
+  $('rubric').value='1) Debe incluir un README que explique el objetivo. 2) Debe incluir el archivo de migración de Supabase. 3) Debe haber pruebas ejecutadas y aprobadas en la revisión consultada.';
+  $('repo').value='https://github.com/LagoMatthew/Pasaprueba';
+ }
+ $('question').value='¿Qué debería corregir primero?';message('Ejemplo listo. Revisa el texto y autoriza el análisis.');
+};
+$('cancel').onclick=()=>active?.abort();
+function add(parent,tag,value,className){const e=document.createElement(tag);e.textContent=String(value??'');if(className)e.className=className;parent.append(e);return e;}
+function readable(x){return x&&typeof x==='object'?Object.entries(x).filter(([,v])=>['string','number'].includes(typeof v)).map(([k,v])=>k+': '+v).join(' · '):String(x??'');}
+function paint(out){
+ const report=$('report');report.replaceChildren();$('results').hidden=false;
+ add(report,'p',out.engine==='ai'?'Análisis con IA':'Revisión básica: análisis automático sin IA','hint');
+ if(out.summary)add(report,'p',out.summary,'note');if(out.source)add(report,'p',readable(out.source),'hint');
+ for(const [title,list] of [['Puntos fuertes',out.strengths],['Pruebas disponibles',out.checks]])if(Array.isArray(list)&&list.length){add(report,'h3',title);const ul=add(report,'ul','','checks');for(const x of list.slice(0,20))add(ul,'li',readable(x));}
+ if(Array.isArray(out.criteria)&&out.criteria.length){add(report,'h3','Criterios de entrega');for(const x of out.criteria.slice(0,24)){const card=add(report,'article','','item');add(card,'span',x.status||'No verificado','status');add(card,'h3',x.requirement||'Criterio de evaluación');add(card,'p','Evidencia: '+(x.evidence||'No se encontró evidencia suficiente.'));if(x.nextStep)add(card,'p','Siguiente paso: '+x.nextStep);}}
+ if(out.assistant){add(report,'h3','Cómo corregirlo');add(report,'p',readable(out.assistant),'note');}
+ $('results-heading').focus();
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(active||extracts)return;
+ const body={mode,consent:$('consent').checked,rubric:$('rubric').value.trim(),submission:mode==='file'?$('submission').value.trim():undefined,repo:mode==='repo'?$('repo').value.trim():undefined,question:$('question').value.trim()};
+ if(!body.rubric||!(body.submission||body.repo)){message('Completa los requisitos y el trabajo que quieres revisar.');return;}
+ if(mode==='repo'){try{const u=new URL(body.repo);if(u.protocol!=='https:'||u.hostname!=='github.com'||u.username||u.password||u.port||u.pathname.split('/').filter(Boolean).length!==2)throw Error();}catch{message('Usa un enlace público con este formato: https://github.com/usuario/repositorio');$('repo').focus();return;}}
+ const controller=new AbortController();active=controller;const timeout=setTimeout(()=>controller.abort('timeout'),30000);lock();message('Analizando. Esto puede tardar unos segundos…');$('results').hidden=true;
+ try{const headers={'Content-Type':'application/json'};const token=window.pasaAuth?.token?.();if(token)headers.Authorization='Bearer '+token;
+ const r=await fetch('/api/review',{method:'POST',headers,body:JSON.stringify(body),signal:controller.signal});
+ let result={};try{result=await r.json();}catch{}
+ if(!r.ok){const fallback=r.status===429?'Se alcanzó el límite temporal de revisión. Inténtalo más tarde.':'No se pudo analizar esta entrega. Inténtalo de nuevo.';throw new Error(typeof result.error==='string'?result.error:fallback);}
+ if(!result.summary&&!Array.isArray(result.criteria))throw new Error('No se recibió un informe válido. Inténtalo de nuevo.');
+ paint(result);message('Revisión completada.');
+ }catch(err){message(controller.signal.aborted?(controller.signal.reason==='timeout'?'El análisis tardó demasiado. Prueba con un extracto menor.':'Análisis cancelado.'):(err?.name==='TypeError'?'No se pudo conectar. Comprueba tu conexión.':err.message));}
+ finally{clearTimeout(timeout);active=null;lock();if($('results').hidden)$('submit').focus();}
+};
+</script></body></html>
